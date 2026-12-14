@@ -1,35 +1,84 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-/// Placeholder for the user's study progress.
-///
-/// Completed lessons and the last opened lesson will be shown here.
-class ProgressScreen extends StatelessWidget {
+import '../../../data/providers/content_providers.dart';
+import '../../../data/providers/progress_providers.dart';
+import '../../../l10n/app_localizations.dart';
+
+/// Summarizes completed lessons and the most recently opened lesson.
+class ProgressScreen extends ConsumerWidget {
   const ProgressScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.insights_outlined, size: 48, color: colorScheme.primary),
-            const SizedBox(height: 16),
-            Text('Nothing completed yet', style: theme.textTheme.titleLarge),
-            const SizedBox(height: 8),
-            Text(
-              'Completed lessons and your last opened lesson will appear '
-              'here as you work through the guide.',
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyMedium,
-            ),
-          ],
+  Widget build(BuildContext context, WidgetRef ref) {
+    final progress = ref.watch(progressProvider);
+    final lessons = ref.watch(lessonsProvider);
+    final l10n = AppLocalizations.of(context)!;
+    if (progress.isLoading || lessons.isLoading) {
+      return Center(child: Text(l10n.loadingProgress));
+    }
+    if (progress.hasError || lessons.hasError) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Text(l10n.unableToLoadProgress),
         ),
-      ),
+      );
+    }
+    final current = progress.value;
+    final allLessons = lessons.value ?? const [];
+    if (current == null) return const SizedBox.shrink();
+    String titleFor(String? id) {
+      if (id == null) return l10n.none;
+      for (final lesson in allLessons) {
+        if (lesson.id == id) return lesson.title;
+      }
+      return id;
+    }
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.bookmark_outline),
+            title: Text(l10n.lastOpened),
+            subtitle: Text(titleFor(current.lastOpenedLessonId)),
+          ),
+        ),
+        Card(
+          child: ListTile(
+            leading: const Icon(Icons.check_circle_outline),
+            title: Text(l10n.completedLessons),
+            subtitle: Text(
+              l10n.completedCount(
+                current.completedLessonIds.length,
+                allLessons.length,
+              ),
+            ),
+          ),
+        ),
+        if (current.completedLessonIds.isNotEmpty) ...[
+          Padding(
+            padding: const EdgeInsets.fromLTRB(8, 24, 8, 8),
+            child: Text(
+              l10n.completedHeading,
+              style: Theme.of(context).textTheme.titleLarge,
+            ),
+          ),
+          for (final lesson in allLessons)
+            if (current.isLessonCompleted(lesson.id))
+              ListTile(
+                leading: const Icon(Icons.check_circle),
+                title: Text(lesson.title),
+              ),
+        ],
+        if (current.completedLessonIds.isEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 24),
+            child: Text(l10n.completeLessonHint),
+          ),
+      ],
     );
   }
 }
