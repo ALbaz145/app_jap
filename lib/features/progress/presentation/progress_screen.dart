@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/providers/content_providers.dart';
 import '../../../data/providers/progress_providers.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../reader/presentation/japanese_text.dart';
 
 /// Summarizes completed lessons and the most recently opened lesson.
 class ProgressScreen extends ConsumerWidget {
@@ -43,7 +44,7 @@ class ProgressScreen extends ConsumerWidget {
           child: ListTile(
             leading: const Icon(Icons.bookmark_outline),
             title: Text(l10n.lastOpened),
-            subtitle: Text(titleFor(current.lastOpenedLessonId)),
+            subtitle: JapaneseText(titleFor(current.lastOpenedLessonId)),
           ),
         ),
         Card(
@@ -70,7 +71,7 @@ class ProgressScreen extends ConsumerWidget {
             if (current.isLessonCompleted(lesson.id))
               ListTile(
                 leading: const Icon(Icons.check_circle),
-                title: Text(lesson.title),
+                title: JapaneseText(lesson.title),
               ),
         ],
         if (current.completedLessonIds.isEmpty)

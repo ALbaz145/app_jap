@@ -39,5 +39,19 @@
   "licenseDescription": "Creative Commons Atribución-NoComercial-CompartirIgual 3.0 Estados Unidos (CC BY-NC-SA 3.0 US). Puedes compartir y adaptar este material con atribución, para fines no comerciales y distribuyendo las adaptaciones bajo la misma licencia.",
   "viewLicense": "Ver licencia CC BY-NC-SA 3.0 US",
   "verifyLicense": "Verifica la licencia vigente en la guía original antes de volver a publicar. Esta aplicación no es comercial.",
-  "unableOpenLink": "No se pudo abrir el enlace."
+  "unableOpenLink": "No se pudo abrir el enlace.",
+  "themeAppearance": "Apariencia",
+  "loadingThemeSettings": "Cargando preferencia de tema…",
+  "themeSettingsError": "No se pudo cargar el tema. Toca para reintentar.",
+  "themeSystem": "Sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "readingDisplay": "Texto y lectura japonesa",
+  "textSizeSmall": "Texto pequeño",
+  "textSizeMedium": "Texto mediano",
+  "textSizeLarge": "Texto grande",
+  "showFurigana": "Mostrar furigana cuando esté disponible",
+  "showRomaji": "Mostrar romaji para kana",
+  "loadingPreferences": "Cargando preferencias…",
+  "preferencesError": "No se pudo cargar esta preferencia. Toca para reintentar."
 }

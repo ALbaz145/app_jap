@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'data/models/app_theme_mode.dart';
+import 'data/providers/settings_providers.dart';
 import 'l10n/app_localizations.dart';
 
 void main() {
@@ -17,6 +19,16 @@ class MainApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final preferredThemeMode = ref.watch(themeModeProvider);
+    final preferredTextSize = ref.watch(textSizeProvider);
+    final textScaleFactor = preferredTextSize.value?.scaleFactor ?? 1.0;
+    final themeMode = preferredThemeMode.when(
+      data: _toFlutterThemeMode,
+      // System appearance is a safe default while preferences load or fail.
+      loading: () => ThemeMode.system,
+      error: (_, _) => ThemeMode.system,
+    );
+
     return MaterialApp.router(
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -31,8 +43,19 @@ class MainApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      themeMode: ThemeMode.system,
+      themeMode: themeMode,
+      builder: (context, child) => MediaQuery(
+        data: MediaQuery.of(context)
+            .copyWith(textScaler: TextScaler.linear(textScaleFactor)),
+        child: child ?? const SizedBox.shrink(),
+      ),
       routerConfig: ref.watch(appRouterProvider),
     );
   }
 }
+
+ThemeMode _toFlutterThemeMode(AppThemeMode themeMode) => switch (themeMode) {
+  AppThemeMode.system => ThemeMode.system,
+  AppThemeMode.light => ThemeMode.light,
+  AppThemeMode.dark => ThemeMode.dark,
+};

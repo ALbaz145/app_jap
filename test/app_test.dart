@@ -7,11 +7,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:app_jap/data/models/chapter.dart';
 import 'package:app_jap/data/models/content_index.dart';
 import 'package:app_jap/data/models/lesson_search_result.dart';
+import 'package:app_jap/data/models/app_text_size.dart';
+import 'package:app_jap/data/models/app_theme_mode.dart';
 import 'package:app_jap/data/models/progress.dart';
 import 'package:app_jap/data/providers/content_providers.dart';
 import 'package:app_jap/data/providers/progress_providers.dart';
+import 'package:app_jap/data/providers/settings_providers.dart';
 import 'package:app_jap/data/repositories/content_repository.dart';
 import 'package:app_jap/data/repositories/progress_repository.dart';
+import 'package:app_jap/data/repositories/settings_repository.dart';
 import 'package:app_jap/main.dart' as app;
 
 import 'data/fakes/content_fixtures.dart';
@@ -62,6 +66,8 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
 
     expect(find.text('About this guide'), findsOneWidget);
     expect(
@@ -85,6 +91,8 @@ void main() {
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
+    await tester.drag(find.byType(ListView).last, const Offset(0, -600));
+    await tester.pumpAndSettle();
     expect(find.text('About this guide'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.menu_book_outlined));
@@ -99,9 +107,36 @@ Widget _testApp({_MemoryProgressRepository? progress}) => ProviderScope(
     progressRepositoryProvider.overrideWithValue(
       progress ?? _MemoryProgressRepository(),
     ),
+    settingsRepositoryProvider.overrideWithValue(_TestSettingsRepository()),
   ],
   child: const app.MainApp(),
 );
+
+class _TestSettingsRepository implements SettingsRepository {
+  @override
+  Future<AppThemeMode> loadThemeMode() async => AppThemeMode.system;
+
+  @override
+  Future<AppTextSize> loadTextSize() async => AppTextSize.medium;
+
+  @override
+  Future<bool> loadFuriganaEnabled() async => false;
+
+  @override
+  Future<bool> loadRomajiEnabled() async => false;
+
+  @override
+  Future<void> saveThemeMode(AppThemeMode themeMode) async {}
+
+  @override
+  Future<void> saveTextSize(AppTextSize textSize) async {}
+
+  @override
+  Future<void> saveFuriganaEnabled(bool enabled) async {}
+
+  @override
+  Future<void> saveRomajiEnabled(bool enabled) async {}
+}
 
 class _FixtureContentRepository implements ContentRepository {
   final ContentIndex _index = ContentIndex.fromJson(

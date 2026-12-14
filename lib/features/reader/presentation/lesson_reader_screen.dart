@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../data/models/chapter.dart';
 import '../../../data/providers/content_providers.dart';
 import '../../../data/providers/progress_providers.dart';
+import '../../../data/providers/settings_providers.dart';
 import '../../../l10n/app_localizations.dart';
+import 'japanese_text.dart';
 
 /// Displays one lesson and records it as the most recently opened lesson.
 class LessonReaderScreen extends ConsumerStatefulWidget {
@@ -104,7 +106,7 @@ class _LessonBody extends StatelessWidget {
     return ListView(
       padding: const EdgeInsets.fromLTRB(20, 12, 20, 32),
       children: [
-        Text(lesson.title, style: theme.textTheme.headlineSmall),
+        JapaneseText(lesson.title, style: theme.textTheme.headlineSmall),
         const SizedBox(height: 16),
         MarkdownContent(markdown: markdown),
         const SizedBox(height: 24),
@@ -127,25 +129,40 @@ class _LessonBody extends StatelessWidget {
 
 /// A lightweight Markdown renderer for the headings, lists, quotes, and
 /// emphasis used by the bundled guide. Each text block remains selectable.
-class MarkdownContent extends StatelessWidget {
+class MarkdownContent extends ConsumerWidget {
   const MarkdownContent({required this.markdown, super.key});
 
   final String markdown;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final showFurigana = ref.watch(furiganaEnabledProvider).value ?? false;
+    final showRomaji = ref.watch(romajiEnabledProvider).value ?? false;
     final blocks = _parseMarkdown(markdown);
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
-      children: [for (final block in blocks) _MarkdownBlock(block: block)],
+      children: [
+        for (final block in blocks)
+          _MarkdownBlock(
+            block: block,
+            showFurigana: showFurigana,
+            showRomaji: showRomaji,
+          ),
+      ],
     );
   }
 }
 
 class _MarkdownBlock extends StatelessWidget {
-  const _MarkdownBlock({required this.block});
+  const _MarkdownBlock({
+    required this.block,
+    required this.showFurigana,
+    required this.showRomaji,
+  });
 
   final _MarkdownBlockData block;
+  final bool showFurigana;
+  final bool showRomaji;
 
   @override
   Widget build(BuildContext context) {
@@ -173,7 +190,12 @@ class _MarkdownBlock extends StatelessWidget {
           ),
         ),
         child: SelectableText.rich(
-          _inlineMarkdown(block.text, baseStyle),
+          _inlineMarkdown(
+            block.text,
+            baseStyle,
+            showFurigana: showFurigana,
+            showRomaji: showRomaji,
+          ),
           semanticsLabel: block.text,
         ),
       );
@@ -188,7 +210,12 @@ class _MarkdownBlock extends StatelessWidget {
         bottom: block.kind == _BlockKind.paragraph ? 8 : 4,
       ),
       child: SelectableText.rich(
-        _inlineMarkdown(text, baseStyle),
+        _inlineMarkdown(
+          text,
+          baseStyle,
+          showFurigana: showFurigana,
+          showRomaji: showRomaji,
+        ),
         semanticsLabel: text,
       ),
     );
@@ -266,13 +293,29 @@ List<_MarkdownBlockData> _parseMarkdown(String markdown) {
   return result;
 }
 
-TextSpan _inlineMarkdown(String source, TextStyle? style) {
-  final spans = <TextSpan>[];
+TextSpan _inlineMarkdown(
+  String source,
+  TextStyle? style, {
+  required bool showFurigana,
+  required bool showRomaji,
+}) {
+  final spans = <InlineSpan>[];
   final pattern = RegExp(r'(\*\*.+?\*\*|\*.+?\*|_.+?_|`.+?`)');
+  void addDisplayText(String text, {TextStyle? textStyle}) {
+    spans.addAll(
+      japaneseDisplaySpans(
+        text,
+        style: textStyle,
+        showFurigana: showFurigana,
+        showRomaji: showRomaji,
+      ),
+    );
+  }
+
   var cursor = 0;
   for (final match in pattern.allMatches(source)) {
     if (match.start > cursor) {
-      spans.add(TextSpan(text: source.substring(cursor, match.start)));
+      addDisplayText(source.substring(cursor, match.start));
     }
     final matched = match.group(0)!;
     final isBold = matched.startsWith('**');
@@ -281,22 +324,18 @@ TextSpan _inlineMarkdown(String source, TextStyle? style) {
       isBold || isCode ? 2 : 1,
       matched.length - (isBold || isCode ? 2 : 1),
     );
-    spans.add(
-      TextSpan(
-        text: content,
-        style: style?.copyWith(
-          fontWeight: isBold ? FontWeight.bold : null,
-          fontStyle: !isBold && !isCode ? FontStyle.italic : null,
-          fontFamily: isCode ? 'monospace' : null,
-          backgroundColor: isCode ? const Color(0x14000000) : null,
-        ),
+    addDisplayText(
+      content,
+      textStyle: style?.copyWith(
+        fontWeight: isBold ? FontWeight.bold : null,
+        fontStyle: !isBold && !isCode ? FontStyle.italic : null,
+        fontFamily: isCode ? 'monospace' : null,
+        backgroundColor: isCode ? const Color(0x14000000) : null,
       ),
     );
     cursor = match.end;
   }
-  if (cursor < source.length) {
-    spans.add(TextSpan(text: source.substring(cursor)));
-  }
+  if (cursor < source.length) addDisplayText(source.substring(cursor));
   return TextSpan(style: style?.copyWith(height: 1.5), children: spans);
 }
 
