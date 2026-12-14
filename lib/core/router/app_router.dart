@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../features/lessons/presentation/lessons_screen.dart';
 import '../../features/progress/presentation/progress_screen.dart';
+import '../../features/reader/presentation/lesson_reader_screen.dart';
 import '../../features/settings/presentation/settings_screen.dart';
 import '../../ui/app_shell.dart';
 
@@ -12,6 +13,7 @@ abstract final class AppRoutes {
   static const String lessons = '/';
   static const String progress = '/progress';
   static const String settings = '/settings';
+  static String lesson(String lessonId) => '/lesson/$lessonId';
 }
 
 /// Application router, exposed as a Riverpod provider so the widget tree can
@@ -20,6 +22,11 @@ final appRouterProvider = Provider<GoRouter>((ref) {
   final router = GoRouter(
     initialLocation: AppRoutes.lessons,
     routes: [
+      GoRoute(
+        path: '/lesson/:lessonId',
+        builder: (context, state) =>
+            LessonReaderScreen(lessonId: state.pathParameters['lessonId']!),
+      ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, navigationShell) =>
             AppShell(navigationShell: navigationShell),

@@ -6,6 +6,8 @@ import 'package:material_ui/material_ui.dart';
 /// stay visually consistent. Line height is raised on body text so Japanese
 /// passages remain readable (furigana/romaji support will build on this).
 abstract final class AppTheme {
+  static const String fontFamily = 'Noto Sans JP';
+
   /// Seed used by [ColorScheme.fromSeed] for both brightness modes.
   static const Color seedColor = Color(0xFF3F51B5);
 
@@ -21,6 +23,7 @@ abstract final class AppTheme {
     final base = Typography.material2021(platform: TargetPlatform.android)
         .englishLike;
     final textTheme = base.apply(
+      fontFamily: fontFamily,
       bodyColor: colorScheme.onSurface,
       displayColor: colorScheme.onSurface,
     );
@@ -28,6 +31,7 @@ abstract final class AppTheme {
     return ThemeData(
       useMaterial3: true,
       brightness: brightness,
+      fontFamily: fontFamily,
       colorScheme: colorScheme,
       scaffoldBackgroundColor: colorScheme.surface,
       visualDensity: VisualDensity.adaptivePlatformDensity,

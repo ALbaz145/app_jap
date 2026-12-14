@@ -1,56 +1,145 @@
+import 'dart:convert';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:app_jap/data/models/chapter.dart';
+import 'package:app_jap/data/models/content_index.dart';
+import 'package:app_jap/data/models/lesson_search_result.dart';
+import 'package:app_jap/data/models/progress.dart';
+import 'package:app_jap/data/providers/content_providers.dart';
+import 'package:app_jap/data/providers/progress_providers.dart';
+import 'package:app_jap/data/repositories/content_repository.dart';
+import 'package:app_jap/data/repositories/progress_repository.dart';
 import 'package:app_jap/main.dart' as app;
 
+import 'data/fakes/content_fixtures.dart';
+
 void main() {
-  testWidgets('app boots and shows the initial Lessons screen', (
+  testWidgets('lists lessons and opens the Markdown reader', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: app.MainApp()));
+    await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
-    expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.text('No lessons yet'), findsOneWidget);
+    expect(find.text('Fixture Chapter'), findsOneWidget);
+    expect(find.text('First Lesson'), findsOneWidget);
+
+    await tester.tap(find.text('First Lesson'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('First Lesson'), findsNWidgets(2));
+    expect(find.textContaining('particles'), findsOneWidget);
+    expect(find.textContaining('ボブは学生。'), findsOneWidget);
+  });
+
+  testWidgets('reader saves last opened and completed progress', (
+    WidgetTester tester,
+  ) async {
+    final repository = _MemoryProgressRepository();
+    await tester.pumpWidget(_testApp(progress: repository));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('First Lesson'));
+    await tester.pumpAndSettle();
+    expect(repository.progress.lastOpenedLessonId, 'first');
+
+    await tester.tap(find.text('Mark as completed'));
+    await tester.pumpAndSettle();
+    expect(repository.progress.isLessonCompleted('first'), isTrue);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('Completed'), findsOneWidget);
+  });
+
+  testWidgets('settings shows attribution and the license link', (
+    WidgetTester tester,
+  ) async {
+    await tester.pumpWidget(_testApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.byIcon(Icons.settings_outlined));
+    await tester.pumpAndSettle();
+
+    expect(find.text('About this guide'), findsOneWidget);
     expect(
-      find.text(
-        'Chapters and sections of the guide will be listed here '
-        'once the content is available.',
-      ),
+      find.text('Written by Tae Kim. Content has been adapted and modified.'),
       findsOneWidget,
     );
+    expect(find.text('View CC BY-NC-SA 3.0 US license'), findsOneWidget);
+    expect(find.textContaining('NonCommercial'), findsOneWidget);
   });
 
   testWidgets('navigates between the three bottom destinations', (
     WidgetTester tester,
   ) async {
-    await tester.pumpWidget(const ProviderScope(child: app.MainApp()));
+    await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
     await tester.tap(find.byIcon(Icons.insights_outlined));
     await tester.pumpAndSettle();
-    expect(find.text('No lessons yet'), findsNothing);
-    expect(find.text('Nothing completed yet'), findsOneWidget);
-    expect(find.text('Progress'), findsWidgets);
+    expect(find.text('Completed lessons'), findsOneWidget);
+    expect(find.text('Last opened'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.settings_outlined));
     await tester.pumpAndSettle();
-    expect(find.text('Preferences'), findsOneWidget);
-    expect(find.text('Settings'), findsWidgets);
+    expect(find.text('About this guide'), findsOneWidget);
 
     await tester.tap(find.byIcon(Icons.menu_book_outlined));
     await tester.pumpAndSettle();
-    expect(find.text('No lessons yet'), findsOneWidget);
-    expect(find.text('Lessons'), findsWidgets);
+    expect(find.text('First Lesson'), findsOneWidget);
   });
+}
 
-  testWidgets('main() starts the application', (WidgetTester tester) async {
-    app.main();
+Widget _testApp({_MemoryProgressRepository? progress}) => ProviderScope(
+  overrides: [
+    contentRepositoryProvider.overrideWithValue(_FixtureContentRepository()),
+    progressRepositoryProvider.overrideWithValue(
+      progress ?? _MemoryProgressRepository(),
+    ),
+  ],
+  child: const app.MainApp(),
+);
 
-    await tester.pumpAndSettle();
+class _FixtureContentRepository implements ContentRepository {
+  final ContentIndex _index = ContentIndex.fromJson(
+    jsonDecode(fixtureIndexJson) as Map<String, dynamic>,
+  );
+  final Chapter _chapter = Chapter.fromJson(
+    jsonDecode(fixtureChapterJson) as Map<String, dynamic>,
+  );
 
-    expect(find.byType(NavigationBar), findsOneWidget);
-    expect(find.text('No lessons yet'), findsOneWidget);
-  });
+  @override
+  Future<ContentIndex> loadIndex() async => _index;
+
+  @override
+  Future<Chapter> loadChapter(String chapterId) async => _chapter;
+
+  @override
+  Future<List<Lesson>> loadLessons() async => _chapter.lessons;
+
+  @override
+  Future<String> loadLessonContent(String lessonId) async => switch (lessonId) {
+    'first' => fixtureFirstLessonBody,
+    'second' => fixtureSecondLessonBody,
+    'first_ex' => fixturePracticeBody,
+    _ => throw StateError('Unknown test lesson: $lessonId'),
+  };
+
+  @override
+  Future<List<LessonSearchResult>> search(String query) async => const [];
+}
+
+class _MemoryProgressRepository implements ProgressRepository {
+  Progress progress = Progress.empty;
+
+  @override
+  Future<Progress> loadProgress() async => progress;
+
+  @override
+  Future<void> saveProgress(Progress progress) async {
+    this.progress = progress;
+  }
 }

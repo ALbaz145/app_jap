@@ -1,0 +1,170 @@
+{
+  "id": "basic-grammar",
+  "title": "Basic Grammar",
+  "order": 1,
+  "source": "https://guidetojapanese.org/learn/category/grammar-guide/basic-grammar/",
+  "lessons": [
+    {
+      "id": "basic",
+      "slug": "basic",
+      "title": "Chapter Overview",
+      "type": "lesson",
+      "order": 1,
+      "file": "lessons/basic.md",
+      "source": "https://guidetojapanese.org/learn/grammar/basic"
+    },
+    {
+      "id": "stateofbeing",
+      "slug": "stateofbeing",
+      "title": "Expressing state-of-being",
+      "type": "lesson",
+      "order": 2,
+      "file": "lessons/stateofbeing.md",
+      "source": "https://guidetojapanese.org/learn/grammar/stateofbeing"
+    },
+    {
+      "id": "stateofbeing_ex",
+      "slug": "stateofbeing_ex",
+      "title": "State-of-being Practice Exercises",
+      "type": "practice",
+      "order": 3,
+      "file": "lessons/stateofbeing_ex.md",
+      "source": "https://guidetojapanese.org/learn/grammar/stateofbeing_ex"
+    },
+    {
+      "id": "particlesintro",
+      "slug": "particlesintro",
+      "title": "Introduction to Particles",
+      "type": "lesson",
+      "order": 4,
+      "file": "lessons/particlesintro.md",
+      "source": "https://guidetojapanese.org/learn/grammar/particlesintro"
+    },
+    {
+      "id": "particlesintro_ex",
+      "slug": "particlesintro_ex",
+      "title": "Particle Practice Exercises",
+      "type": "practice",
+      "order": 5,
+      "file": "lessons/particlesintro_ex.md",
+      "source": "https://guidetojapanese.org/learn/grammar/particlesintro_ex"
+    },
+    {
+      "id": "adjectives",
+      "slug": "adjectives",
+      "title": "Adjectives",
+      "type": "lesson",
+      "order": 6,
+      "file": "lessons/adjectives.md",
+      "source": "https://guidetojapanese.org/learn/grammar/adjectives"
+    },
+    {
+      "id": "adjectives_ex",
+      "slug": "adjectives_ex",
+      "title": "Adjective Practice Exercises",
+      "type": "practice",
+      "order": 7,
+      "file": "lessons/adjectives_ex.md",
+      "source": "https://guidetojapanese.org/learn/grammar/adjectives_ex"
+    },
+    {
+      "id": "verbs",
+      "slug": "verbs",
+      "title": "Verb Basics",
+      "type": "lesson",
+      "order": 8,
+      "file": "lessons/verbs.md",
+      "source": "https://guidetojapanese.org/learn/grammar/verbs"
+    },
+    {
+      "id": "verbs_ex",
+      "slug": "verbs_ex",
+      "title": "Verb Practice Exercises",
+      "type": "practice",
+      "order": 9,
+      "file": "lessons/verbs_ex.md",
+      "source": "https://guidetojapanese.org/learn/grammar/verbs_ex"
+    },
+    {
+      "id": "negativeverbs",
+      "slug": "negativeverbs",
+      "title": "Negative Verbs",
+      "type": "lesson",
+      "order": 10,
+      "file": "lessons/negativeverbs.md",
+      "source": "https://guidetojapanese.org/learn/grammar/negativeverbs"
+    },
+    {
+      "id": "negativeverbs_ex",
+      "slug": "negativeverbs_ex",
+      "title": "Negative Verb Practice Exercises",
+      "type": "practice",
+      "order": 11,
+      "file": "lessons/negativeverbs_ex.md",
+      "source": "https://guidetojapanese.org/learn/grammar/negativeverbs_ex"
+    },
+    {
+      "id": "past_tense",
+      "slug": "past_tense",
+      "title": "Past Tense",
+      "type": "lesson",
+      "order": 12,
+      "file": "lessons/past_tense.md",
+      "source": "https://guidetojapanese.org/learn/grammar/past_tense"
+    },
+    {
+      "id": "pasttense_ex",
+      "slug": "pasttense_ex",
+      "title": "Past Verb Practice Exercises",
+      "type": "practice",
+      "order": 13,
+      "file": "lessons/pasttense_ex.md",
+      "source": "https://guidetojapanese.org/learn/grammar/pasttense_ex"
+    },
+    {
+      "id": "verbparticles",
+      "slug": "verbparticles",
+      "title": "Particles used with verbs",
+      "type": "lesson",
+      "order": 14,
+      "file": "lessons/verbparticles.md",
+      "source": "https://guidetojapanese.org/learn/grammar/verbparticles"
+    },
+    {
+      "id": "in-transitive",
+      "slug": "in-transitive",
+      "title": "Transitive and Intransitive Verbs",
+      "type": "lesson",
+      "order": 15,
+      "file": "lessons/in-transitive.md",
+      "source": "https://guidetojapanese.org/learn/grammar/in-transitive"
+    },
+    {
+      "id": "clause",
+      "slug": "clause",
+      "title": "Relative Clauses and Sentence Order",
+      "type": "lesson",
+      "order": 16,
+      "file": "lessons/clause.md",
+      "source": "https://guidetojapanese.org/learn/grammar/clause"
+    },
+    {
+      "id": "nounparticles",
+      "slug": "nounparticles",
+      "title": "Noun-related Particles",
+      "type": "lesson",
+      "order": 17,
+      "file": "lessons/nounparticles.md",
+      "source": "https://guidetojapanese.org/learn/grammar/nounparticles"
+    },
+    {
+      "id": "adverbs",
+      "slug": "adverbs",
+      "title": "Adverbs and Sentence-ending particles",
+      "type": "lesson",
+      "order": 18,
+      "file": "lessons/adverbs.md",
+      "source": "https://guidetojapanese.org/learn/grammar/adverbs"
+    }
+  ]
+}
