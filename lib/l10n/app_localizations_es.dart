@@ -126,4 +126,48 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get unableOpenLink => 'No se pudo abrir el enlace.';
+
+  @override
+  String get themeAppearance => 'Apariencia';
+
+  @override
+  String get loadingThemeSettings => 'Cargando preferencia de tema…';
+
+  @override
+  String get themeSettingsError =>
+      'No se pudo cargar el tema. Toca para reintentar.';
+
+  @override
+  String get themeSystem => 'Sistema';
+
+  @override
+  String get themeLight => 'Claro';
+
+  @override
+  String get themeDark => 'Oscuro';
+
+  @override
+  String get readingDisplay => 'Texto y lectura japonesa';
+
+  @override
+  String get textSizeSmall => 'Texto pequeño';
+
+  @override
+  String get textSizeMedium => 'Texto mediano';
+
+  @override
+  String get textSizeLarge => 'Texto grande';
+
+  @override
+  String get showFurigana => 'Mostrar furigana cuando esté disponible';
+
+  @override
+  String get showRomaji => 'Mostrar romaji para kana';
+
+  @override
+  String get loadingPreferences => 'Cargando preferencias…';
+
+  @override
+  String get preferencesError =>
+      'No se pudo cargar esta preferencia. Toca para reintentar.';
 }

@@ -304,6 +304,90 @@ abstract class AppLocalizations {
   /// In es, this message translates to:
   /// **'No se pudo abrir el enlace.'**
   String get unableOpenLink;
+
+  /// No description provided for @themeAppearance.
+  ///
+  /// In es, this message translates to:
+  /// **'Apariencia'**
+  String get themeAppearance;
+
+  /// No description provided for @loadingThemeSettings.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando preferencia de tema…'**
+  String get loadingThemeSettings;
+
+  /// No description provided for @themeSettingsError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar el tema. Toca para reintentar.'**
+  String get themeSettingsError;
+
+  /// No description provided for @themeSystem.
+  ///
+  /// In es, this message translates to:
+  /// **'Sistema'**
+  String get themeSystem;
+
+  /// No description provided for @themeLight.
+  ///
+  /// In es, this message translates to:
+  /// **'Claro'**
+  String get themeLight;
+
+  /// No description provided for @themeDark.
+  ///
+  /// In es, this message translates to:
+  /// **'Oscuro'**
+  String get themeDark;
+
+  /// No description provided for @readingDisplay.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto y lectura japonesa'**
+  String get readingDisplay;
+
+  /// No description provided for @textSizeSmall.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto pequeño'**
+  String get textSizeSmall;
+
+  /// No description provided for @textSizeMedium.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto mediano'**
+  String get textSizeMedium;
+
+  /// No description provided for @textSizeLarge.
+  ///
+  /// In es, this message translates to:
+  /// **'Texto grande'**
+  String get textSizeLarge;
+
+  /// No description provided for @showFurigana.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar furigana cuando esté disponible'**
+  String get showFurigana;
+
+  /// No description provided for @showRomaji.
+  ///
+  /// In es, this message translates to:
+  /// **'Mostrar romaji para kana'**
+  String get showRomaji;
+
+  /// No description provided for @loadingPreferences.
+  ///
+  /// In es, this message translates to:
+  /// **'Cargando preferencias…'**
+  String get loadingPreferences;
+
+  /// No description provided for @preferencesError.
+  ///
+  /// In es, this message translates to:
+  /// **'No se pudo cargar esta preferencia. Toca para reintentar.'**
+  String get preferencesError;
 }
 
 class _AppLocalizationsDelegate

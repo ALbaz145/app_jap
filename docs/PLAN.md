@@ -2,8 +2,8 @@
 
 ## Estado del repositorio
 
-- **Rama actual:** `feat/lesson-reader-progress` (creada desde el estado local actual).
-- **Estado de Git:** se conservaron los cambios locales preexistentes; no se descartó ni limpió ningún archivo. Los cambios siguen sin commit.
+- **Rama actual:** `feat/app-theme-settings` (creada desde `main` actualizado).
+- **Estado de Git:** se conserva la modificación local preexistente de este plan; los cambios siguen sin commit.
 - Este plan registra el estado conocido; los estados «Pendiente» y «Por verificar» no implican aprobación de QA.
 
 ## Tareas
@@ -13,10 +13,23 @@
 | Preparar entorno Flutter | DevOps | SDK estable disponible | Flutter 3.50.3 / Dart 3.14.3 disponibles en `/home/chesco/flutter/bin` (no están en `PATH`); dependencias resueltas. |
 | Flujo lista → lector → progreso | Frontend | Implementado; QA aprobado | `dart format` pasó; `flutter analyze` terminó con `No issues found`; `flutter test` pasó. |
 | Persistencia con SharedPreferences | Backend | Implementado; QA aprobado | Las comprobaciones completas del proyecto pasaron; `flutter test` ejecutó 84 pruebas. |
-| Ajustes mínimos | Frontend | Parcial (atribución/licencia; UI localizada ES/EN) | Completar preferencias de tema, tamaño de texto, furigana y romaji en otra tarea. |
+| Ajustes mínimos | Frontend | **Completado; QA aprobado** | Tema (claro/oscuro/sistema), tamaño global de texto, furigana y romaji están persistidos localmente y aplicados en la app, incluyendo títulos japoneses y contenido del lector. Issue #4 corresponde a este alcance y permanece abierto; no se ha cerrado. QA aprobado: `dart format .` (50 archivos), `flutter analyze` (`No issues found`), `flutter test` (120 pruebas); cobertura: 84.97%. `integration_test` queda pendiente. |
 | Acerca de y licencia | Frontend | Implementado; verificación de vigencia pendiente | Verificar las condiciones vigentes antes de publicar. |
 | Fuente Noto Sans JP | DevOps | Completada | Variable TTF `assets/fonts/NotoSansJP-VF.ttf` (9,590,732 bytes), declarada en Flutter y aplicada como fuente global. Licencia SIL Open Font License 1.1 en `assets/fonts/OFL.txt` (4,388 bytes). Orígenes oficiales: [fuente Noto CJK](https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf) y [licencia Google Fonts](https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt). |
-| QA | QA | **Aprobado** | `dart format` pasó; `flutter analyze` reportó `No issues found`; `flutter test` pasó con 84 pruebas. Las pruebas de integración no se ejecutaron por falta de emulador y de la carpeta `integration_test`. No se reportó resultado de build. |
+| QA | QA | **Aprobado para JP-002** | `dart format .`: 50 archivos; `flutter analyze`: `No issues found`; `flutter test`: 120 pruebas aprobadas; cobertura: 84.97%. `integration_test` y su ejecución en Android permanecen pendientes. |
+
+## Próximos pasos recomendados
+
+| ID | Tarea | Estado | Issue | Responsable | Criterio de aceptación |
+|---|---|---|---|---|---|
+| JP-001 | Activar Flutter/Dart en `PATH` y ejecutar `dart format .`, `flutter analyze` y `flutter test`. | **Completado** | https://github.com/ALbaz145/app_jap/issues/3 | DevOps / QA | PATH persistido; Flutter 3.50.3 / Dart 3.14.3. `dart format .`: 35 archivos, sin cambios; `flutter analyze`: `No issues found`; `flutter test`: 84 pruebas aprobadas. |
+| JP-002 | Implementar ajustes de lectura: tema, tamaño global de texto, furigana y romaji, persistidos localmente. | **Completado; QA aprobado** | https://github.com/ALbaz145/app_jap/issues/4 — permanece abierto | Backend / Frontend / QA | Tema claro/oscuro/sistema, tamaño global de texto, furigana y romaji están persistidos con SharedPreferences y aplicados en la app; el texto japonés y los títulos reflejan las preferencias. Furigana reconoce `漢字《かな》` y `漢字【かな】`; romaji translitera kana y usa solo lecturas anotadas para kanji, conservando el kanji sin lectura anotada. QA aprobado: `dart format .` (50 archivos), `flutter analyze` (`No issues found`), `flutter test` (120 pruebas); cobertura: 84.97%. `integration_test` queda pendiente. El issue #4 no se ha cerrado. |
+| JP-003 | Crear `integration_test` y ejecutar pruebas en Android. | Pendiente | [#5](https://github.com/ALbaz145/app_jap/issues/5) | QA / Frontend | Las pruebas de integración cubren el flujo principal y pasan en Android; se registra el resultado. |
+| JP-004 | Mejorar el renderizado Markdown para enlaces, tablas, bloques de código y desmarcado de lecciones completadas. | Pendiente | [#6](https://github.com/ALbaz145/app_jap/issues/6) | Frontend | Esos elementos se muestran e interactúan correctamente en el lector, incluido poder desmarcar una lección completada. |
+| JP-005 | Verificar las licencias del contenido y de la fuente antes de publicar. | Pendiente | [#7](https://github.com/ALbaz145/app_jap/issues/7) | QA / DevOps | Se confirma y documenta la vigencia y el cumplimiento de atribución, uso y redistribución aplicables a ambos recursos. |
+| JP-006 | Crear una rama nueva para el siguiente hito. | Pendiente | [#8](https://github.com/ALbaz145/app_jap/issues/8) | DevOps | La rama se crea desde `main` actualizado, con nombre acorde al tipo de cambio y sin trabajar directamente en `main`. |
+
+Flutter/Dart quedó añadido de forma persistente al `PATH` del entorno. Verificado: Flutter 3.50.3 y Dart 3.14.3 desde `/home/chesco/flutter/bin`.
 
 ## Criterios de aceptación
 

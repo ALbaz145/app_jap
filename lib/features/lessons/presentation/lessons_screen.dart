@@ -7,6 +7,7 @@ import '../../../data/models/chapter.dart';
 import '../../../data/providers/content_providers.dart';
 import '../../../data/providers/progress_providers.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../reader/presentation/japanese_text.dart';
 
 /// Guide chapters and their lessons, backed by the content and progress providers.
 class LessonsScreen extends ConsumerWidget {
@@ -57,7 +58,7 @@ class _ChapterLessons extends ConsumerWidget {
             child: Text(l10n.loadingSection),
           ),
           error: (error, _) => ListTile(
-            title: Text(title),
+            title: JapaneseText(title),
             subtitle: Text(l10n.unableToLoadSection(error.toString())),
           ),
           data: (chapter) => Column(
@@ -65,7 +66,7 @@ class _ChapterLessons extends ConsumerWidget {
             children: [
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
-                child: Text(
+                child: JapaneseText(
                   title,
                   style: Theme.of(context).textTheme.titleLarge,
                 ),
@@ -116,7 +117,7 @@ class _LessonTile extends StatelessWidget {
           isCompleted ? Icons.check_circle : Icons.article_outlined,
           color: isCompleted ? colorScheme.primary : null,
         ),
-        title: Text(lesson.title),
+        title: JapaneseText(lesson.title),
         subtitle: Text(status),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => context.push(AppRoutes.lesson(lesson.id)),
