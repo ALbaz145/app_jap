@@ -29,6 +29,19 @@ void main() {
     );
   });
 
+  test('marking a lesson incomplete removes only its completed ID', () {
+    final progress = Progress(
+      completedLessonIds: ['lesson-a', 'lesson-b'],
+      lastOpenedLessonId: 'lesson-b',
+    );
+
+    final updated = progress.markLessonIncomplete('lesson-a');
+
+    expect(updated.completedLessonIds, {'lesson-b'});
+    expect(updated.lastOpenedLessonId, 'lesson-b');
+    expect(progress.completedLessonIds, {'lesson-a', 'lesson-b'});
+  });
+
   test('marking complete and opening lessons preserve other fields', () {
     final progress = Progress.empty
         .markLessonCompleted('lesson-a')

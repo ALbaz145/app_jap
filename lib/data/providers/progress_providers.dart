@@ -31,6 +31,12 @@ class ProgressNotifier extends AsyncNotifier<Progress> {
     await _saveUpdate((current) => current.markLessonCompleted(lessonId));
   }
 
+  /// Marks [lessonId] as incomplete and saves the updated snapshot.
+  Future<void> markLessonIncomplete(String lessonId) async {
+    _validateLessonId(lessonId);
+    await _saveUpdate((current) => current.markLessonIncomplete(lessonId));
+  }
+
   /// Records the most recently opened [lessonId] and saves it.
   Future<void> setLastOpenedLesson(String lessonId) async {
     _validateLessonId(lessonId);

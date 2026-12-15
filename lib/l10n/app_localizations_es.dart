@@ -87,6 +87,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get markCompleted => 'Marcar como completada';
 
   @override
+  String get markIncomplete => 'Marcar como no completada';
+
+  @override
   String get completedLessons => 'Lecciones completadas';
 
   @override

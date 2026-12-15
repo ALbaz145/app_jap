@@ -58,6 +58,25 @@ void main() {
     expect(find.text('Completed'), findsOneWidget);
   });
 
+  testWidgets('reader lets the user mark and unmark a completed lesson', (
+    WidgetTester tester,
+  ) async {
+    final repository = _MemoryProgressRepository();
+    await tester.pumpWidget(_testApp(progress: repository));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('First Lesson'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Mark as completed'));
+    await tester.pumpAndSettle();
+    expect(repository.progress.isLessonCompleted('first'), isTrue);
+
+    await tester.tap(find.text('Mark as incomplete'));
+    await tester.pumpAndSettle();
+    expect(repository.progress.isLessonCompleted('first'), isFalse);
+    expect(find.text('Mark as completed'), findsOneWidget);
+  });
+
   testWidgets('settings shows attribution and the license link', (
     WidgetTester tester,
   ) async {
