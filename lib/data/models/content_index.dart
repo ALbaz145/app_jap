@@ -4,7 +4,7 @@ import 'content_exception.dart';
 class LicenseInfo {
   const LicenseInfo({required this.name, required this.url});
 
-  /// Human readable license name, e.g. `CC BY-NC-SA 3.0 US`.
+  /// Human readable license name, e.g. `CC BY-NC-SA`.
   final String name;
 
   /// License URL.

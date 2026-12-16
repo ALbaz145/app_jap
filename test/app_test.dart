@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:url_launcher_platform_interface/link.dart';
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 
 import 'package:app_jap/data/models/chapter.dart';
 import 'package:app_jap/data/models/content_index.dart';
@@ -77,9 +79,14 @@ void main() {
     expect(find.text('Mark as completed'), findsOneWidget);
   });
 
-  testWidgets('settings shows attribution and the license link', (
+  testWidgets('settings shows attribution and opens the generic CC license', (
     WidgetTester tester,
   ) async {
+    final previousPlatform = UrlLauncherPlatform.instance;
+    final launcher = _TestUrlLauncherPlatform();
+    UrlLauncherPlatform.instance = launcher;
+    addTearDown(() => UrlLauncherPlatform.instance = previousPlatform);
+
     await tester.pumpWidget(_testApp());
     await tester.pumpAndSettle();
 
@@ -93,8 +100,15 @@ void main() {
       find.text('Written by Tae Kim. Content has been adapted and modified.'),
       findsOneWidget,
     );
-    expect(find.text('View CC BY-NC-SA 3.0 US license'), findsOneWidget);
+    expect(find.text('View CC BY-NC-SA license'), findsOneWidget);
     expect(find.textContaining('NonCommercial'), findsOneWidget);
+
+    await tester.tap(find.text('View CC BY-NC-SA license'));
+    await tester.pumpAndSettle();
+    expect(
+      launcher.launchedUrl,
+      'https://creativecommons.org/licenses/by-nc-sa/',
+    );
   });
 
   testWidgets('navigates between the three bottom destinations', (
@@ -195,5 +209,27 @@ class _MemoryProgressRepository implements ProgressRepository {
   @override
   Future<void> saveProgress(Progress progress) async {
     this.progress = progress;
+  }
+}
+
+class _TestUrlLauncherPlatform extends UrlLauncherPlatform {
+  String? launchedUrl;
+
+  @override
+  LinkDelegate? get linkDelegate => null;
+
+  @override
+  Future<bool> launch(
+    String url, {
+    required bool useSafariVC,
+    required bool useWebView,
+    required bool enableJavaScript,
+    required bool enableDomStorage,
+    required bool universalLinksOnly,
+    required Map<String, String> headers,
+    String? webOnlyWindowName,
+  }) async {
+    launchedUrl = url;
+    return true;
   }
 }

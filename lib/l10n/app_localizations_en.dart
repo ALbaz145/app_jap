@@ -118,10 +118,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get licenseDescription =>
-      'Creative Commons Attribution-NonCommercial-ShareAlike 3.0 United States (CC BY-NC-SA 3.0 US). You may share and adapt this material with attribution, for non-commercial purposes, and distribute adaptations under the same license.';
+      'Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA). You may share and adapt this material with attribution, for non-commercial purposes, and distribute adaptations under the same license.';
 
   @override
-  String get viewLicense => 'View CC BY-NC-SA 3.0 US license';
+  String get viewLicense => 'View CC BY-NC-SA license';
 
   @override
   String get verifyLicense =>

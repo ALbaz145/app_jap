@@ -8,10 +8,10 @@ Guide to Learning Japanese**, written by Tae Kim and originally published at:
 - Source: <https://guidetojapanese.org/learn/grammar>
 - Author: Tae Kim
 
-It is licensed under the **Creative Commons Attribution-NonCommercial-ShareAlike
-3.0 United States (CC BY-NC-SA 3.0 US)** license:
+It is licensed under **Creative Commons Attribution-NonCommercial-ShareAlike
+(CC BY-NC-SA)**:
 
-- <https://creativecommons.org/licenses/by-nc-sa/3.0/us/>
+- <https://creativecommons.org/share-your-work/cclicenses/>
 
 You are free to:
 

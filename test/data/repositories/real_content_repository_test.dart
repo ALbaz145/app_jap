@@ -21,10 +21,10 @@ void main() {
       expect(index.schemaVersion, 1);
       expect(index.title, contains('Tae Kim'));
       expect(index.author, 'Tae Kim');
-      expect(index.license.name, contains('CC BY-NC-SA 3.0 US'));
+      expect(index.license.name, contains('CC BY-NC-SA'));
       expect(
         index.license.url,
-        'https://creativecommons.org/licenses/by-nc-sa/3.0/us/',
+        'https://creativecommons.org/share-your-work/cclicenses/',
       );
       expect(index.source, 'https://guidetojapanese.org/learn/grammar');
       expect(index.notice, contains('adapted'));
@@ -80,11 +80,7 @@ void main() {
 
       expect(body, contains('state-of-being'));
       expect(body, contains('「だ」'));
-      expect(
-        body,
-        contains('CC BY-NC-SA 3.0 US'),
-        reason: 'attribution footer',
-      );
+      expect(body, contains('CC BY-NC-SA'), reason: 'attribution footer');
     });
 
     test('keeps attribution and source links in the JSON metadata', () async {

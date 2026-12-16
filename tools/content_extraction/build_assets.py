@@ -42,8 +42,8 @@ CHAPTER_TITLE = "Basic Grammar"
 CHAPTER_SOURCE = "https://guidetojapanese.org/learn/category/grammar-guide/basic-grammar/"
 GUIDE_SOURCE = "https://guidetojapanese.org/learn/grammar"
 
-LICENSE_NAME = "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 US (CC BY-NC-SA 3.0 US)"
-LICENSE_URL = "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+LICENSE_NAME = "Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)"
+LICENSE_URL = "https://creativecommons.org/share-your-work/cclicenses/"
 
 
 def lesson_type(slug: str) -> str:
@@ -63,7 +63,7 @@ def build() -> None:
         footer = (
             "\n\n---\n\n*Adapted from "
             "[Tae Kim's Guide to Learning Japanese](https://guidetojapanese.org/learn/grammar) "
-            "under [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/). "
+            "under [CC BY-NC-SA](https://creativecommons.org/share-your-work/cclicenses/). "
             "Changes made: formatting normalized, interactive controls removed.*"
         )
         (ROOT / "lessons" / f"{slug}.md").write_text(text + footer + "\n", encoding="utf-8")
@@ -100,7 +100,7 @@ def build() -> None:
             "The content in this application has been adapted and modified from the "
             "original guide (HTML converted to Markdown, formatting normalized, "
             "navigation and interactive controls removed). It is distributed under "
-            "CC BY-NC-SA 3.0 US. See assets/content/LICENSE.md."
+            "CC BY-NC-SA. See assets/content/LICENSE.md."
         ),
         "chapters": [
             {"id": CHAPTER_ID, "title": CHAPTER_TITLE, "order": 1, "file": f"chapters/{CHAPTER_ID}.json"}

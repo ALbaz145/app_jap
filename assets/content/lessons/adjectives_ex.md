@@ -90,4 +90,4 @@ Now that we’ve practiced the basic conjugations for adjectives, we are going t
 
 ---
 
-*Adapted from [Tae Kim's Guide to Learning Japanese](https://guidetojapanese.org/learn/grammar) under [CC BY-NC-SA 3.0 US](https://creativecommons.org/licenses/by-nc-sa/3.0/us/). Changes made: formatting normalized, interactive controls removed.*
+*Adapted from [Tae Kim's Guide to Learning Japanese](https://guidetojapanese.org/learn/grammar) under [CC BY-NC-SA](https://creativecommons.org/share-your-work/cclicenses/). Changes made: formatting normalized, interactive controls removed.*

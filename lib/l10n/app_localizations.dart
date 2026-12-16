@@ -290,13 +290,13 @@ abstract class AppLocalizations {
   /// No description provided for @licenseDescription.
   ///
   /// In es, this message translates to:
-  /// **'Creative Commons Atribución-NoComercial-CompartirIgual 3.0 Estados Unidos (CC BY-NC-SA 3.0 US). Puedes compartir y adaptar este material con atribución, para fines no comerciales y distribuyendo las adaptaciones bajo la misma licencia.'**
+  /// **'Creative Commons Atribución-NoComercial-CompartirIgual (CC BY-NC-SA). Puedes compartir y adaptar este material con atribución, para fines no comerciales y distribuyendo las adaptaciones bajo la misma licencia.'**
   String get licenseDescription;
 
   /// No description provided for @viewLicense.
   ///
   /// In es, this message translates to:
-  /// **'Ver licencia CC BY-NC-SA 3.0 US'**
+  /// **'Ver licencia CC BY-NC-SA'**
   String get viewLicense;
 
   /// No description provided for @verifyLicense.
