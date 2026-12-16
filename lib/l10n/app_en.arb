@@ -27,6 +27,7 @@
   "practice": "Practice",
   "lessonType": "Lesson",
   "markCompleted": "Mark as completed",
+  "markIncomplete": "Mark as incomplete",
   "completedLessons": "Completed lessons",
   "completedCount": "{completed} of {total}",
   "@completedCount": { "placeholders": { "completed": {}, "total": {} } },

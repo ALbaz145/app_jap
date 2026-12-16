@@ -1,9 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:app_jap/data/models/progress.dart';
 import 'package:app_jap/data/providers/progress_providers.dart';
 import 'package:app_jap/data/repositories/progress_repository.dart';
+import 'package:app_jap/data/repositories/shared_preferences_progress_repository.dart';
 
 class FakeProgressRepository implements ProgressRepository {
   FakeProgressRepository({this.progress = Progress.empty, this.saveError});
@@ -23,6 +25,8 @@ class FakeProgressRepository implements ProgressRepository {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   ProviderContainer buildContainer(FakeProgressRepository repository) {
     final container = ProviderContainer(
       overrides: [progressRepositoryProvider.overrideWithValue(repository)],
@@ -48,6 +52,80 @@ void main() {
     expect(updated.lastOpenedLessonId, 'lesson-c');
     expect(repository.progress.lastOpenedLessonId, 'lesson-c');
   });
+
+  test(
+    'marks lessons complete and incomplete and persists each change',
+    () async {
+      final repository = FakeProgressRepository();
+      final container = buildContainer(repository);
+      await container.read(progressProvider.future);
+      final notifier = container.read(progressProvider.notifier);
+
+      await notifier.markLessonCompleted('lesson-a');
+      expect(container.read(progressProvider).requireValue.completedLessonIds, {
+        'lesson-a',
+      });
+      expect(repository.progress.completedLessonIds, {'lesson-a'});
+
+      await notifier.markLessonIncomplete('lesson-a');
+      expect(
+        container.read(progressProvider).requireValue.completedLessonIds,
+        isEmpty,
+      );
+      expect(repository.progress.completedLessonIds, isEmpty);
+    },
+  );
+
+  test(
+    'persists an unmarked lesson after repository and provider recreation',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+
+      final container = ProviderContainer(
+        overrides: [
+          progressRepositoryProvider.overrideWithValue(
+            SharedPreferencesProgressRepository(),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+
+      await container.read(progressProvider.future);
+      final notifier = container.read(progressProvider.notifier);
+      await notifier.markLessonCompleted('lesson-a');
+      expect(
+        container
+            .read(progressProvider)
+            .requireValue
+            .isLessonCompleted('lesson-a'),
+        isTrue,
+      );
+      await notifier.markLessonIncomplete('lesson-a');
+
+      expect(
+        container
+            .read(progressProvider)
+            .requireValue
+            .isLessonCompleted('lesson-a'),
+        isFalse,
+      );
+
+      final restoredContainer = ProviderContainer(
+        overrides: [
+          progressRepositoryProvider.overrideWithValue(
+            SharedPreferencesProgressRepository(),
+          ),
+        ],
+      );
+      addTearDown(restoredContainer.dispose);
+
+      final restoredProgress = await restoredContainer.read(
+        progressProvider.future,
+      );
+      expect(restoredProgress.isLessonCompleted('lesson-a'), isFalse);
+      expect(restoredProgress.completedLessonIds, isEmpty);
+    },
+  );
 
   test('exposes loading failures as AsyncError', () async {
     final container = ProviderContainer(

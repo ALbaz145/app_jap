@@ -47,6 +47,20 @@ final class Progress {
     );
   }
 
+  Progress markLessonIncomplete(String lessonId) {
+    if (lessonId.trim().isEmpty) {
+      throw ArgumentError.value(
+        lessonId,
+        'lessonId',
+        'Lesson ID must not be blank.',
+      );
+    }
+    return Progress(
+      completedLessonIds: completedLessonIds.where((id) => id != lessonId),
+      lastOpenedLessonId: lastOpenedLessonId,
+    );
+  }
+
   Progress withLastOpenedLesson(String lessonId) {
     if (lessonId.trim().isEmpty) {
       throw ArgumentError.value(

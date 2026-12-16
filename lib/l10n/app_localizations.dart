@@ -233,6 +233,12 @@ abstract class AppLocalizations {
   /// **'Marcar como completada'**
   String get markCompleted;
 
+  /// No description provided for @markIncomplete.
+  ///
+  /// In es, this message translates to:
+  /// **'Marcar como no completada'**
+  String get markIncomplete;
+
   /// No description provided for @completedLessons.
   ///
   /// In es, this message translates to:
