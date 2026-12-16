@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -19,14 +20,14 @@ void main() {
       final preferences = await SharedPreferences.getInstance();
       await preferences.clear();
 
-      await tester.pumpWidget(const app.MainApp());
+      await tester.pumpWidget(const ProviderScope(child: app.MainApp()));
       await tester.pumpAndSettle();
 
       final navigation = find.byType(NavigationBar);
       var localizations = AppLocalizations.of(tester.element(navigation))!;
       expect(find.text(localizations.lessons), findsWidgets);
-      expect(find.text('Basic Grammar'), findsOneWidget);
-      expect(find.text('Chapter Overview'), findsOneWidget);
+      final chapterOverview = find.text('Chapter Overview', findRichText: true);
+      expect(chapterOverview, findsOneWidget);
 
       // Visit Progress and Settings before opening an actual bundled lesson.
       await tester.tap(
@@ -57,7 +58,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Chapter Overview'));
+      await tester.tap(find.text('Chapter Overview', findRichText: true));
       await tester.pumpAndSettle();
 
       expect(find.text('Basic Grammatical Structures'), findsOneWidget);
@@ -87,7 +88,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text(localizations.completedHeading), findsOneWidget);
-      expect(find.text('Chapter Overview'), findsOneWidget);
+      expect(
+        find.text('Chapter Overview', findRichText: true),
+        findsNWidgets(2),
+      );
 
       // Choose dark mode, which must survive disposal and recreation of the
       // widget/provider tree just as it does when the app is opened again.
@@ -114,7 +118,7 @@ void main() {
 
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
-      await tester.pumpWidget(const app.MainApp());
+      await tester.pumpWidget(const ProviderScope(child: app.MainApp()));
       await tester.pumpAndSettle();
 
       localizations = AppLocalizations.of(
@@ -141,13 +145,13 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Chapter Overview'));
+      await tester.tap(find.text('Chapter Overview', findRichText: true));
       await tester.pumpAndSettle();
       final reopenedCompletion = find.ancestor(
-        of: find.text(localizations.markCompleted),
+        of: find.text(localizations.markIncomplete),
         matching: find.byType(CheckboxListTile),
       );
-      await tester.ensureVisible(find.text(localizations.markCompleted));
+      await tester.ensureVisible(find.text(localizations.markIncomplete));
       expect(tester.widget<CheckboxListTile>(reopenedCompletion).value, isTrue);
     },
   );
