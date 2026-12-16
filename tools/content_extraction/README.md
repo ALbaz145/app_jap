@@ -1,8 +1,8 @@
 # Content extraction procedure
 
 Rebuilds `assets/content/` from the **Grammar Guide** of
-[Tae Kim's Guide to Learning Japanese](https://guidetojapanese.org) (CC
-BY-NC-SA 3.0 US).
+[Tae Kim's Guide to Learning Japanese](https://guidetojapanese.org) (Creative
+Commons Attribution-NonCommercial-ShareAlike, CC BY-NC-SA).
 
 The scripts are kept in the repository so that every change made to the
 original content (required by the license) stays reproducible and auditable.

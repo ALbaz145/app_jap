@@ -10,7 +10,7 @@ import '../../../data/providers/settings_providers.dart';
 import '../../../l10n/app_localizations.dart';
 
 const _guideUrl = 'https://guidetojapanese.org';
-const _licenseUrl = 'https://creativecommons.org/licenses/by-nc-sa/3.0/us/';
+const _licenseUrl = 'https://creativecommons.org/licenses/by-nc-sa/';
 
 /// Application settings and attribution for the bundled guide.
 Future<void> _openLink(BuildContext context, String url) async {

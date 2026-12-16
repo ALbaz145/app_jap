@@ -3,11 +3,11 @@
   "title": "Tae Kim's Guide to Learning Japanese — Grammar Guide",
   "author": "Tae Kim",
   "license": {
-    "name": "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 US (CC BY-NC-SA 3.0 US)",
-    "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+    "name": "Creative Commons Attribution-NonCommercial-ShareAlike (CC BY-NC-SA)",
+    "url": "https://creativecommons.org/share-your-work/cclicenses/"
   },
   "source": "https://guidetojapanese.org/learn/grammar",
-  "notice": "The content in this application has been adapted and modified from the original guide (HTML converted to Markdown, formatting normalized, navigation and interactive controls removed). It is distributed under CC BY-NC-SA 3.0 US. See assets/content/LICENSE.md.",
+  "notice": "The content in this application has been adapted and modified from the original guide (HTML converted to Markdown, formatting normalized, navigation and interactive controls removed). It is distributed under CC BY-NC-SA. See assets/content/LICENSE.md.",
   "chapters": [
     {
       "id": "basic-grammar",

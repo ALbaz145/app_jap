@@ -20,10 +20,10 @@ void main() {
       expect(index.author, 'Fixture Author');
       expect(index.source, 'https://example.org/grammar');
       expect(index.notice, 'Adapted and modified content.');
-      expect(index.license.name, 'CC BY-NC-SA 3.0 US');
+      expect(index.license.name, 'CC BY-NC-SA');
       expect(
         index.license.url,
-        'https://creativecommons.org/licenses/by-nc-sa/3.0/us/',
+        'https://creativecommons.org/share-your-work/cclicenses/',
       );
       expect(index.chapters, hasLength(1));
       expect(index.chapters.single.id, 'fixture-chapter');
@@ -92,7 +92,7 @@ void main() {
 
     test('rejects a license without url', () {
       final json = decodeIndex();
-      json['license'] = {'name': 'CC BY-NC-SA 3.0 US'};
+      json['license'] = {'name': 'CC BY-NC-SA'};
 
       expect(
         () => ContentIndex.fromJson(json),

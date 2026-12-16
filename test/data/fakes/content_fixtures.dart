@@ -7,8 +7,8 @@ const fixtureIndexJson = '''
   "title": "Fixture Guide",
   "author": "Fixture Author",
   "license": {
-    "name": "CC BY-NC-SA 3.0 US",
-    "url": "https://creativecommons.org/licenses/by-nc-sa/3.0/us/"
+    "name": "CC BY-NC-SA",
+    "url": "https://creativecommons.org/share-your-work/cclicenses/"
   },
   "source": "https://example.org/grammar",
   "notice": "Adapted and modified content.",
