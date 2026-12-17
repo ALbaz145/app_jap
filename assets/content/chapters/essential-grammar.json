@@ -1,0 +1,179 @@
+{
+  "id": "essential-grammar",
+  "title": "Essential Grammar",
+  "order": 2,
+  "source": "https://guidetojapanese.org/learn/category/grammar-guide/essential-grammar/",
+  "lessons": [
+    {
+      "id": "essential",
+      "slug": "essential",
+      "title": "Chapter Overview",
+      "type": "lesson",
+      "order": 1,
+      "file": "lessons/essential.md",
+      "source": "https://guidetojapanese.org/learn/grammar/essential"
+    },
+    {
+      "id": "polite",
+      "slug": "polite",
+      "title": "Polite Form and Verb Stems",
+      "type": "lesson",
+      "order": 2,
+      "file": "lessons/polite.md",
+      "source": "https://guidetojapanese.org/learn/grammar/polite"
+    },
+    {
+      "id": "people",
+      "slug": "people",
+      "title": "Addressing People",
+      "type": "lesson",
+      "order": 3,
+      "file": "lessons/people.md",
+      "source": "https://guidetojapanese.org/learn/grammar/people"
+    },
+    {
+      "id": "question",
+      "slug": "question",
+      "title": "The Question Marker",
+      "type": "lesson",
+      "order": 4,
+      "file": "lessons/question.md",
+      "source": "https://guidetojapanese.org/learn/grammar/question"
+    },
+    {
+      "id": "compound",
+      "slug": "compound",
+      "title": "Compound Sentences",
+      "type": "lesson",
+      "order": 5,
+      "file": "lessons/compound.md",
+      "source": "https://guidetojapanese.org/learn/grammar/compound"
+    },
+    {
+      "id": "teform",
+      "slug": "teform",
+      "title": "Other uses of the te-form",
+      "type": "lesson",
+      "order": 6,
+      "file": "lessons/teform.md",
+      "source": "https://guidetojapanese.org/learn/grammar/teform"
+    },
+    {
+      "id": "potential",
+      "slug": "potential",
+      "title": "Potential Form",
+      "type": "lesson",
+      "order": 7,
+      "file": "lessons/potential.md",
+      "source": "https://guidetojapanese.org/learn/grammar/potential"
+    },
+    {
+      "id": "surunaru",
+      "slug": "surunaru",
+      "title": "Using する and なる with the に particle",
+      "type": "lesson",
+      "order": 8,
+      "file": "lessons/surunaru.md",
+      "source": "https://guidetojapanese.org/learn/grammar/surunaru"
+    },
+    {
+      "id": "conditionals",
+      "slug": "conditionals",
+      "title": "Conditionals",
+      "type": "lesson",
+      "order": 9,
+      "file": "lessons/conditionals.md",
+      "source": "https://guidetojapanese.org/learn/grammar/conditionals"
+    },
+    {
+      "id": "must",
+      "slug": "must",
+      "title": "Expressing “must” or “have to”",
+      "type": "lesson",
+      "order": 10,
+      "file": "lessons/must.md",
+      "source": "https://guidetojapanese.org/learn/grammar/must"
+    },
+    {
+      "id": "desire",
+      "slug": "desire",
+      "title": "Desire and Suggestions",
+      "type": "lesson",
+      "order": 11,
+      "file": "lessons/desire.md",
+      "source": "https://guidetojapanese.org/learn/grammar/desire"
+    },
+    {
+      "id": "actionclause",
+      "slug": "actionclause",
+      "title": "Acting on relative clauses",
+      "type": "lesson",
+      "order": 12,
+      "file": "lessons/actionclause.md",
+      "source": "https://guidetojapanese.org/learn/grammar/actionclause"
+    },
+    {
+      "id": "define",
+      "slug": "define",
+      "title": "Defining and Describing",
+      "type": "lesson",
+      "order": 13,
+      "file": "lessons/define.md",
+      "source": "https://guidetojapanese.org/learn/grammar/define"
+    },
+    {
+      "id": "try",
+      "slug": "try",
+      "title": "Trying or attempting something",
+      "type": "lesson",
+      "order": 14,
+      "file": "lessons/try.md",
+      "source": "https://guidetojapanese.org/learn/grammar/try"
+    },
+    {
+      "id": "favors",
+      "slug": "favors",
+      "title": "Giving and Receiving",
+      "type": "lesson",
+      "order": 15,
+      "file": "lessons/favors.md",
+      "source": "https://guidetojapanese.org/learn/grammar/favors"
+    },
+    {
+      "id": "requests",
+      "slug": "requests",
+      "title": "Making Requests",
+      "type": "lesson",
+      "order": 16,
+      "file": "lessons/requests.md",
+      "source": "https://guidetojapanese.org/learn/grammar/requests"
+    },
+    {
+      "id": "numbers",
+      "slug": "numbers",
+      "title": "Numbers and Counting",
+      "type": "lesson",
+      "order": 17,
+      "file": "lessons/numbers.md",
+      "source": "https://guidetojapanese.org/learn/grammar/numbers"
+    },
+    {
+      "id": "slang",
+      "slug": "slang",
+      "title": "Casual Patterns and Slang",
+      "type": "lesson",
+      "order": 18,
+      "file": "lessons/slang.md",
+      "source": "https://guidetojapanese.org/learn/grammar/slang"
+    },
+    {
+      "id": "sentence_ending",
+      "slug": "sentence_ending",
+      "title": "Review and more sentence-ending particles",
+      "type": "lesson",
+      "order": 19,
+      "file": "lessons/sentence_ending.md",
+      "source": "https://guidetojapanese.org/learn/grammar/sentence_ending"
+    }
+  ]
+}

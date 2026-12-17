@@ -2,7 +2,7 @@
 
 ## Estado del repositorio
 
-- **Última actualización:** 16 de diciembre de 2026; issues #5 y #11 cerrados tras validar la integración Android en Samsung SM N960U y confirmar la dependencia `integration_test` en `main`.
+- **Última actualización:** 17 de diciembre de 2026; issue #15 implementado en la rama `feat/essential-grammar-chapter`, pendiente de aprobación de QA.
 - La documentación y las validaciones registradas aquí no sustituyen una aprobación de QA; los estados «Pendiente» y «Por verificar» no implican aprobación.
 
 ## Tareas
@@ -15,6 +15,7 @@
 | Ajustes mínimos | Frontend | **Completado; QA aprobado** | Tema (claro/oscuro/sistema), tamaño global de texto, furigana y romaji están persistidos localmente y aplicados en la app, incluyendo títulos japoneses y contenido del lector. Issue #4 corresponde a este alcance y permanece abierto; no se ha cerrado. QA aprobado: `dart format .` (50 archivos), `flutter analyze` (`No issues found`), `flutter test` (120 pruebas); cobertura: 84.97%. La integración Android se registra en JP-003. |
 | Acerca de y licencia | Frontend | Implementado; documentación de licencias mergeada; revisión final pendiente | PR #13 mergeado; confirmar la licencia vigente y completar la revisión final antes de publicar. |
 | Fuente Noto Sans JP | DevOps | Completada | Variable TTF `assets/fonts/NotoSansJP-VF.ttf` (9,590,732 bytes), declarada en Flutter y aplicada como fuente global. Licencia SIL Open Font License 1.1 en `assets/fonts/OFL.txt` (4,388 bytes). Orígenes oficiales: [fuente Noto CJK](https://raw.githubusercontent.com/notofonts/noto-cjk/main/Sans/Variable/TTF/Subset/NotoSansJP-VF.ttf) y [licencia Google Fonts](https://raw.githubusercontent.com/google/fonts/main/ofl/notosansjp/OFL.txt). |
+| Contenido Essential Grammar | Backend | Implementado; QA pendiente | Issue #15: 19 lecciones convertidas a Markdown, `essential-grammar.json` añadido con orden de capítulo 2, atribuciones por lección conservadas y pruebas del contenido ampliadas. La extracción fue secuencial; se usó `ALLOW_INSECURE_TLS=1` solo por certificado vencido en el sitio oficial. |
 | QA | QA | **JP-002, JP-003 y JP-004 aprobados** | Para JP-002: `dart format .`: 50 archivos; `flutter analyze`: `No issues found`; `flutter test`: 120 pruebas aprobadas; cobertura: 84.97%. Para JP-003: `flutter test` aprobó 126 pruebas y la integración Android fue aprobada en un Samsung SM N960U (ID `261531453c057ece`). Para JP-004: QA aprobó 126 pruebas; cobertura: 85.70%. |
 
 ## Próximos pasos recomendados
@@ -27,6 +28,7 @@
 | JP-004 | Mejorar el renderizado Markdown para enlaces, tablas, bloques de código y desmarcado de lecciones completadas. | **COMPLETADO; QA aprobado** | [Issue #6](https://github.com/ALbaz145/app_jap/issues/6) — cerrado tras QA; [PR #12](https://github.com/ALbaz145/app_jap/pull/12); commit `4551481` | Frontend / Backend / QA | Enlaces externos clicables, tablas con desplazamiento horizontal, bloques de código monoespaciados y desplazables, y acción de desmarcado en el lector conectada a `ProgressNotifier.markLessonIncomplete`. Se añadió una prueba de persistencia del desmarcado. QA aprobó `flutter test` (126 pruebas) con cobertura de 85.70%. |
 | JP-005 | Verificar las licencias del contenido y de la fuente antes de publicar. | **COMPLETADO; verificación documental aprobada; issue #7 cerrado** | [#7](https://github.com/ALbaz145/app_jap/issues/7) — cerrado tras la aprobación de QA · [PR #13](https://github.com/ALbaz145/app_jap/pull/13) | QA / DevOps | QA aprobó la verificación documental: contenido Tae Kim bajo la denominación genérica CC BY-NC-SA (sin versión/jurisdicción atribuida) y Noto Sans JP bajo SIL OFL 1.1; `flutter test` aprobó 126 pruebas, `flutter analyze` no encontró problemas y cobertura: 85.70%. La aprobación jurídica final antes de publicar queda fuera del alcance de QA y sigue pendiente. Detalle y fuentes: [LICENSE_VERIFICATION.md](LICENSE_VERIFICATION.md).
 | JP-006 | Crear una rama nueva para el siguiente hito. | Pendiente | [#8](https://github.com/ALbaz145/app_jap/issues/8) | DevOps | La rama se crea desde `main` actualizado, con nombre acorde al tipo de cambio y sin trabajar directamente en `main`. |
+| JP-007 | Añadir la categoría Essential Grammar y sus lecciones locales. | Implementado; QA pendiente | [#15](https://github.com/ALbaz145/app_jap/issues/15) | Backend / QA | `index.json` registra Essential Grammar en orden 2; 19 lecciones con texto Markdown, metadatos `source` y atribución CC BY-NC-SA. Los datos se validan en `test/data/repositories/real_content_repository_test.dart`; ejecutar `dart format .`, `flutter analyze` y `flutter test` para la aprobación de QA. |
 
 Flutter/Dart quedó añadido de forma persistente al `PATH` del entorno. Verificado: Flutter 3.50.3 y Dart 3.14.3 desde `/home/chesco/flutter/bin`.
 
