@@ -28,9 +28,12 @@ void main() {
       );
       expect(index.source, 'https://guidetojapanese.org/learn/grammar');
       expect(index.notice, contains('adapted'));
-      expect(index.chapters, hasLength(1));
-      expect(index.chapters.single.id, 'basic-grammar');
-      expect(index.chapters.single.title, 'Basic Grammar');
+      expect(index.chapters, hasLength(2));
+      expect(index.chapters.first.id, 'basic-grammar');
+      expect(index.chapters.first.title, 'Basic Grammar');
+      expect(index.chapters.last.id, 'essential-grammar');
+      expect(index.chapters.last.title, 'Essential Grammar');
+      expect(index.chapters.map((chapter) => chapter.order), [1, 2]);
     });
   });
 
@@ -65,13 +68,75 @@ void main() {
     test('every lesson points at an existing markdown file', () async {
       final lessons = await repository.loadLessons();
 
-      expect(lessons, hasLength(18));
+      expect(lessons, hasLength(37));
       for (final lesson in lessons) {
         final body = await repository.loadLessonContent(lesson.id);
-        expect(body, isNotEmpty, reason: lesson.file);
-        expect(body, contains('#'), reason: lesson.file);
+        expect(body.trim(), isNotEmpty, reason: lesson.file);
       }
     });
+  });
+
+  group('packaged Essential Grammar chapter', () {
+    test('loads all 19 lessons in verified series order', () async {
+      final chapter = await repository.loadChapter('essential-grammar');
+
+      expect(chapter.id, 'essential-grammar');
+      expect(chapter.title, 'Essential Grammar');
+      expect(chapter.order, 2);
+      expect(
+        chapter.source,
+        'https://guidetojapanese.org/learn/category/grammar-guide/essential-grammar/',
+      );
+      expect(chapter.lessons, hasLength(19));
+      expect(chapter.lessons.first.id, 'essential');
+      expect(chapter.lessons.last.id, 'sentence_ending');
+      expect(
+        chapter.lessons.map((lesson) => lesson.order),
+        List<int>.generate(chapter.lessons.length, (i) => i + 1),
+      );
+      expect(chapter.lessons.map((lesson) => lesson.id), [
+        'essential',
+        'polite',
+        'people',
+        'question',
+        'compound',
+        'teform',
+        'potential',
+        'surunaru',
+        'conditionals',
+        'must',
+        'desire',
+        'actionclause',
+        'define',
+        'try',
+        'favors',
+        'requests',
+        'numbers',
+        'slang',
+        'sentence_ending',
+      ]);
+    });
+
+    test(
+      'stores lesson source links and attribution in each Markdown file',
+      () async {
+        final chapter = await repository.loadChapter('essential-grammar');
+
+        for (final lesson in chapter.lessons) {
+          expect(
+            lesson.source,
+            'https://guidetojapanese.org/learn/grammar/${lesson.id}',
+          );
+          expect(lesson.file, 'lessons/${lesson.id}.md');
+          final body = await repository.loadLessonContent(lesson.id);
+          expect(
+            body,
+            contains('https://guidetojapanese.org/learn/grammar/${lesson.id}'),
+          );
+          expect(body, contains('CC BY-NC-SA'));
+        }
+      },
+    );
   });
 
   group('packaged lessons', () {

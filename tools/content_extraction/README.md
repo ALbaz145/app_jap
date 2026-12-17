@@ -10,18 +10,27 @@ original content (required by the license) stays reproducible and auditable.
 ## Steps
 
 ```sh
-# 1. Download the category listing and the lesson pages (sequential, spaced).
-./fetch.sh /tmp/tkj/lessons /tmp/tkj/listing
+# 1. Download exactly one category and its lesson pages (sequential, spaced).
+#    Category slugs: basic-grammar or essential. The latter maps to the site's
+#    essential-grammar category path.
+ALLOW_INSECURE_TLS=1 ./tools/content_extraction/fetch.sh \
+  /tmp/tkj/lessons /tmp/tkj/listing essential
 
 # 2. Convert each lesson's <div class="entry-content"> to clean Markdown.
-python3 convert.py /tmp/tkj/lessons /tmp/tkj/md
+python3 tools/content_extraction/convert.py /tmp/tkj/lessons /tmp/tkj/md
 
-# 3. Regenerate index.json, chapters/*.json and the lesson files.
-#    titles.json holds the official <h1 class="entry-title"> of each page
-#    (fetched from the lesson HTML; it is committed so this step is
-#    reproducible without re-downloading anything).
-python3 build_assets.py /tmp/tkj/md ./assets/content
+# 3. Generate assets. The verified Previous/Next chain for each category is
+#    committed in build_assets.py; titles.json records official page titles.
+cp tools/content_extraction/titles.json /tmp/tkj/titles.json
+python3 tools/content_extraction/build_assets.py /tmp/tkj/md ./assets/content essential
 ```
+
+`ALLOW_INSECURE_TLS=1` is an explicit opt-in for a known certificate-expiry
+issue on the official source; TLS verification stays enabled by default. Omit
+it when the source certificate validates normally. The builder updates only
+the selected chapter and merges its chapter reference into the existing index.
+`titles.json` holds official `<h1 class="entry-title">` titles fetched from
+lesson HTML so generation remains reproducible offline.
 
 ## What the converter does
 
@@ -39,15 +48,15 @@ python3 build_assets.py /tmp/tkj/md ./assets/content
 
 ## Lesson order
 
-The order of `chapters/basic-grammar.json` follows the category listing and
-was cross-checked against the "Previous/Next post in series" navigation of
-every lesson page: `basic → stateofbeing → … → adverbs`. The next series entry
-(`essential`) belongs to another chapter and is intentionally excluded.
+`chapters/basic-grammar.json` follows the verified series chain `basic →
+stateofbeing → … → adverbs`. `chapters/essential-grammar.json` follows the
+separate verified chain `essential → polite → … → sentence_ending`; it contains
+19 lessons and is listed second in `index.json`.
 
 ## Ground rules
 
-- One chapter per run ("Basic Grammar", 18 lessons). Do not bulk-crawl the
-  site; requests are sequential with a delay.
+- One chapter per run; do not bulk-crawl the site. Requests are sequential
+  with a delay.
 - Text only: images and KanjiVG are out of scope for now.
 - After regenerating content, run `dart format .`, `flutter analyze` and
   `flutter test`.
